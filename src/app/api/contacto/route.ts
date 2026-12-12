@@ -5,9 +5,9 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { name, email, phone, typology, message } = body;
 
-    if (!name || !email || !message) {
+    if (!name || !email || !phone || !typology || !message) {
       return NextResponse.json(
-        { error: 'Por favor complete todos los campos obligatorios (nombre, correo y mensaje).' },
+        { error: 'Por favor complete todos los campos obligatorios.' },
         { status: 400 }
       );
     }
@@ -22,14 +22,14 @@ export async function POST(request: Request) {
         Accept: 'application/json',
       },
       body: JSON.stringify({
-        _subject: `Nueva solicitud de proyecto: ${name} [${typology || 'Residencial'}]`,
+        _subject: `Nueva solicitud de proyecto: ${name} [${typology}]`,
         _template: 'table',
         _captcha: 'false',
         _replyto: email,
         Nombre: name,
         'Correo electrónico': email,
-        'Teléfono / WhatsApp': phone || 'No especificado',
-        'Tipo de Proyecto': typology || 'Residencial',
+        'Teléfono / WhatsApp': phone,
+        'Tipo de Proyecto': typology,
         'Descripción del Proyecto': message,
       }),
     });

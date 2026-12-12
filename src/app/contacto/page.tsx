@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, MessageSquare, MapPin, Instagram, ArrowUpRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, MessageSquare, MapPin, Facebook, ArrowUpRight, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function ContactoPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    typology: 'Residencial',
+    typology: '',
     message: '',
   });
 
@@ -58,7 +58,7 @@ export default function ContactoPage() {
           _replyto: formData.email,
           Nombre: formData.name,
           'Correo electrónico': formData.email,
-          'Teléfono / WhatsApp': formData.phone || 'No especificado',
+          'Teléfono / WhatsApp': formData.phone,
           'Tipo de Proyecto': formData.typology,
           'Descripción del Proyecto': formData.message,
         }),
@@ -105,7 +105,7 @@ export default function ContactoPage() {
             <div className="space-y-6">
               {/* WhatsApp (Direct Link) */}
               <a
-                href="https://wa.me/527731273164?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n%20con%20B+B%20Arquitectos."
+                href="https://wa.me/527731273164?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n%20con%20B%2BB%20Arquitectos."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-start gap-4 p-5 bg-arch-800 border border-arch-600 hover:border-arch-400 hover:bg-arch-700/80 transition-all shadow-sm"
@@ -179,7 +179,7 @@ export default function ContactoPage() {
                 className="group flex items-start gap-4 p-5 bg-arch-800 border border-arch-600 hover:border-arch-400 hover:bg-arch-700/80 transition-all shadow-sm"
               >
                 <div className="p-2.5 bg-arch-700 border border-arch-500 text-white group-hover:bg-arch-600 transition-colors">
-                  <Instagram className="w-5 h-5" />
+                  <Facebook className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
@@ -209,18 +209,8 @@ export default function ContactoPage() {
                 <CheckCircle2 className="w-12 h-12 text-arch-100 mx-auto" />
                 <h3 className="text-xl font-light text-white">Solicitud enviada exitosamente</h3>
                 <p className="text-sm text-arch-300 max-w-md mx-auto font-light leading-relaxed">
-                  El mensaje ha sido remitido directamente a nuestro correo (<span className="text-white font-mono">brianhdez824@gmail.com</span>). Un arquitecto se pondrá en contacto contigo a la brevedad.
+                  Agradecemos su interés en B+B Arquitectos. Un arquitecto de nuestro equipo se pondrá en contacto contigo a la brevedad.
                 </p>
-
-                {/* Nota de activación inicial */}
-                <div className="p-4 bg-arch-800/90 border border-arch-500/70 rounded text-left text-xs text-arch-300 max-w-md mx-auto space-y-1.5">
-                  <p className="font-mono text-[11px] text-arch-100 uppercase tracking-wider font-medium">
-                    Nota para la prueba inicial:
-                  </p>
-                  <p className="font-light leading-relaxed text-arch-200">
-                    Si es la primera vez que se envía un formulario a este correo, FormSubmit te enviará un email con un botón para **confirmar la activación con 1 clic**. Una vez confirmado, todos los mensajes futuros entrarán directo a tu bandeja.
-                  </p>
-                </div>
 
                 <button
                   onClick={() => {
@@ -229,7 +219,7 @@ export default function ContactoPage() {
                       name: '',
                       email: '',
                       phone: '',
-                      typology: 'Residencial',
+                      typology: '',
                       message: '',
                     });
                   }}
@@ -250,7 +240,7 @@ export default function ContactoPage() {
                       </div>
                     </div>
                     <a
-                      href="https://wa.me/527731273164?text=Hola,%20deseo%20cotizar%20un%20proyecto."
+                      href="https://wa.me/527731273164?text=Hola%2C%20deseo%20cotizar%20un%20proyecto%20con%20B%2BB%20Arquitectos."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline font-mono text-[11px] uppercase tracking-wider whitespace-nowrap text-white hover:text-arch-100"
@@ -304,12 +294,13 @@ export default function ContactoPage() {
                       htmlFor="phone"
                       className="block text-[11px] font-mono uppercase tracking-widest text-arch-300 mb-2"
                     >
-                      Teléfono / WhatsApp
+                      Teléfono / WhatsApp *
                     </label>
                     <input
                       type="tel"
                       id="phone"
                       name="phone"
+                      required
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+52 773 ..."
@@ -323,19 +314,26 @@ export default function ContactoPage() {
                     htmlFor="typology"
                     className="block text-[11px] font-mono uppercase tracking-widest text-arch-300 mb-2"
                   >
-                    Tipo de Proyecto
+                    Tipo de Proyecto *
                   </label>
                   <select
                     id="typology"
                     name="typology"
+                    required
                     value={formData.typology}
                     onChange={handleChange}
-                    className="w-full bg-arch-900 border border-arch-600 px-4 py-3 text-sm text-white focus:outline-none focus:border-arch-400 transition-colors cursor-pointer"
+                    className={`w-full bg-arch-900 border border-arch-600 px-4 py-3 text-sm focus:outline-none focus:border-arch-400 transition-colors cursor-pointer ${
+                      formData.typology ? 'text-white' : 'text-arch-400'
+                    }`}
                   >
+                    <option value="" disabled>
+                      Selecciona un tipo de proyecto
+                    </option>
                     <option value="Residencial">Residencial (Casa habitación)</option>
                     <option value="Comercial">Comercial / Usos Mixtos</option>
                     <option value="Interiores">Remodelación o Interiores</option>
                     <option value="Consultoría">Supervisión / Consultoría</option>
+                    <option value="Otro">Otro</option>
                   </select>
                 </div>
 

@@ -56,16 +56,16 @@ export default function Footer() {
               <p className="text-arch-300 font-mono">+52 773 127 3164</p>
               <div className="flex space-x-4 pt-2 text-arch-300">
                 <a
-                  href="https://instagram.com"
+                  href="https://www.facebook.com/profile.php?id=61564755911245"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors uppercase text-[10px] tracking-widest font-mono"
                 >
-                  Instagram
+                  Facebook
                 </a>
                 <span className="text-arch-500">&bull;</span>
                 <a
-                  href="https://wa.me/527731273164"
+                  href="https://wa.me/527731273164?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20reuni%C3%B3n%20con%20B%2BB%20Arquitectos."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors uppercase text-[10px] tracking-widest font-mono"
